@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PID Controller Simulator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <h1>PID Controller Simulator</h1>
+    <p>Adjust the sliders to see hos P, I and D affect the system.</p>
+
+    <div id="sliders">
+      <div>
+        <label>P (Proportional): <strong id="pVal">1.0</strong></label>
+        <input
+          type="range"
+          id="pSlider"
+          min="0"
+          max="5"
+          step="0.1"
+          value="1.0"
+        />
+        <p>Reacts to current error. Higher = faster buy may oscillate.</p>
+      </div>
+
+      <div>
+        <label>I (Intergral): <strong id="iVal">0.0</strong></label>
+        <input
+          type="range"
+          id="iSlider"
+          min="0"
+          max="3"
+          step="0.1"
+          value="0.0"
+        />
+        <p>Corrects accumulated past error. Eliminates steady-state offset.</p>
+      </div>
+
+      <div>
+        <label>D (Derivative): <strong id="dVal">0.0</strong></label>
+        <input
+          type="range"
+          id="dSlider"
+          min="0"
+          max="2"
+          step="0.05"
+          value="0.0"
+        />
+        <p>Reacts to rate of change. Acts as a brake, reduces overshoot.</p>
+      </div>
+    </div>
+    <div
+      style="width: 100%; max-width: 700px; height: 280px; position: relative"
+    >
+      <canvas id="pidChart"></canvas>
+    </div>
+  </body>
+</html>
